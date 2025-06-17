@@ -4,7 +4,7 @@ import logging
 from pydantic import BaseModel, ValidationError
 
 from utils import load_prompts
-from gpt_client import GPTClient
+from gpt_client import GPTClient, MODEL_ADVANCED, TEMPERATURE
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -33,7 +33,6 @@ class ArticleGenerator:
         """
         # Используем отдельный клиент GPT для генерации системного промпта
         # чтобы не мешать основному клиенту с его контекстом
-        from gpt_client import GPTClient, MODEL_ADVANCED, TEMPERATURE
         
         prompt_template = load_prompts(f"prompts/system_prompt_generator_{self.language}.txt")
         user_prompt = prompt_template.format(topic=topic)

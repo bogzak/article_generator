@@ -1,5 +1,5 @@
 from dotenv import dotenv_values
-from openai import OpenAI
+from openai import APIError, OpenAI, RateLimitError
 from utils import load_prompts
 from pydantic import BaseModel
 import json
